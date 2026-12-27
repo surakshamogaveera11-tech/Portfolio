@@ -9,18 +9,21 @@ export default function HeroCanvas() {
     if (!container) return undefined;
 
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    const isCoarse = window.matchMedia?.("(hover: none), (pointer: coarse)")?.matches;
+    const isSmallMobile = window.innerWidth < 480;
+    const isMobile = window.innerWidth < 768;
     let renderer;
     let animId = 0;
 
     try {
-      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
+      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: !isMobile, powerPreference: "high-performance" });
     } catch {
       return undefined;
     }
 
     const width = container.clientWidth || window.innerWidth;
     const height = container.clientHeight || window.innerHeight;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.75));
     renderer.setSize(width, height);
     container.appendChild(renderer.domElement);
 
@@ -29,7 +32,7 @@ export default function HeroCanvas() {
     camera.position.z = 8.5;
 
     // Interactive Particle Field
-    const particleCount = window.innerWidth < 768 ? 160 : 320;
+    const particleCount = isSmallMobile ? 90 : isMobile ? 150 : 320;
     const positions = new Float32Array(particleCount * 3);
     const colors = new Float32Array(particleCount * 3);
 
@@ -74,7 +77,8 @@ export default function HeroCanvas() {
       opacity: 0.24,
     });
     const icoMesh = new THREE.Mesh(icoGeo, icoMat);
-    icoMesh.position.set(3.1, 0.3, -1.6);
+    icoMesh.position.set(isMobile ? 0 : 3.1, isMobile ? 0.8 : 0.3, -1.6);
+    if (isMobile) icoMesh.scale.setScalar(0.8);
     scene.add(icoMesh);
 
     const torusGeo = new THREE.TorusGeometry(2.35, 0.018, 12, 72);
@@ -85,6 +89,7 @@ export default function HeroCanvas() {
     });
     const torusMesh = new THREE.Mesh(torusGeo, torusMat);
     torusMesh.position.copy(icoMesh.position);
+    if (isMobile) torusMesh.scale.setScalar(0.8);
     torusMesh.rotation.x = Math.PI / 3;
     scene.add(torusMesh);
 
@@ -103,7 +108,9 @@ export default function HeroCanvas() {
       renderer.setSize(w, h);
     };
 
-    window.addEventListener("mousemove", onPointerMove, { passive: true });
+    if (!isCoarse) {
+      window.addEventListener("mousemove", onPointerMove, { passive: true });
+    }
     window.addEventListener("resize", onResize);
 
     const clock = new THREE.Clock();
@@ -132,7 +139,9 @@ export default function HeroCanvas() {
 
     return () => {
       cancelAnimationFrame(animId);
-      window.removeEventListener("mousemove", onPointerMove);
+      if (!isCoarse) {
+        window.removeEventListener("mousemove", onPointerMove);
+      }
       window.removeEventListener("resize", onResize);
       particleGeo.dispose();
       particleMat.dispose();

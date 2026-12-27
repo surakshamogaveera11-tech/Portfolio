@@ -1,99 +1,36 @@
-import { useState } from "react";
-import { motion } from "framer-motion";
-import { Atom, Braces, Code2, Cpu, Database, Palette, Sparkles, Terminal } from "lucide-react";
-import { skillGroups, softSkills, technicalSkills } from "../data/portfolio";
+import { skillGroups, softSkills } from "../data/portfolio";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
-import SkillCard from "./SkillCard";
-import TiltCard from "./TiltCard";
 
-const iconMap = {
-  Code2,
-  Palette,
-  Braces,
-  Atom,
-  Terminal,
-  Cpu,
-  Database,
-};
-
-const categories = ["All", "Frontend", "Backend & Logic", "Database"];
-
-export default function Skills({ onHoverSound }) {
-  const [filter, setFilter] = useState("All");
-
-  const visibleTech =
-    filter === "All" ? technicalSkills : technicalSkills.filter((skill) => skill.category === filter);
-
+export default function Skills() {
   return (
-    <section id="skills" className="alt">
+    <section id="skills">
       <div className="wrap">
         <SectionHeading
-          eyebrow="Technical Arsenal"
-          before="Core stack & "
-          highlight="engineering toolkit"
-          subtitle="Focused on building responsive frontends, structured logic, and relational data layers — without arbitrary percentage bars."
+          number="03"
+          title="What I work with"
+          lead="Grouped honestly by area — no arbitrary percentage bars or ratings."
         />
 
-        <Reveal className="skills-filter">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              className={`filter-pill ${filter === cat ? "is-active" : ""}`}
-              onClick={() => {
-                setFilter(cat);
-                onHoverSound?.(620);
-              }}
-            >
-              {cat}
-            </button>
-          ))}
-        </Reveal>
-
-        <motion.div layout className="tech-orbit-grid">
-          {visibleTech.map((tech, index) => {
-            const Icon = iconMap[tech.icon] || Code2;
-            return (
-              <motion.div
-                key={tech.name}
-                layout
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35, delay: index * 0.04 }}
-              >
-                <TiltCard className="glass-card animated-border tech-node-card">
-                  <div className="tech-node-top">
-                    <div className="tech-icon-box" style={{ color: tech.accent }}>
-                      <Icon size={22} />
-                    </div>
-                    <span className="tech-category-tag">{tech.category}</span>
-                  </div>
-                  <h3>{tech.name}</h3>
-                  <div className="tech-focus">{tech.focus}</div>
-                  <p className="tech-desc">{tech.description}</p>
-                  <div className="tech-pulse-bar" aria-hidden="true">
-                    <div className="tech-pulse-glow" />
-                  </div>
-                </TiltCard>
-              </motion.div>
-            );
-          })}
-        </motion.div>
-
-        <div className="skill-groups-grid">
-          {skillGroups.map((group) => (
-            <SkillCard key={group.title} {...group} />
+        <div className="skills-columns">
+          {skillGroups.map((group, idx) => (
+            <Reveal key={group.title} className="skill-group" delay={idx * 0.05}>
+              <h3>{group.title}</h3>
+              <ul className="skill-group-list">
+                {group.items.map((item) => (
+                  <li key={item.name}>
+                    <span className="skill-name">{item.name}</span>
+                    <span className="skill-note">{item.note}</span>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
           ))}
         </div>
 
-        <Reveal className="soft-skills-row" delay={0.1}>
-          {softSkills.map((item) => (
-            <div key={item} className="glass-card soft-pill">
-              <Sparkles size={15} color="#00d4ff" />
-              <span>{item}</span>
-            </div>
-          ))}
+        <Reveal className="soft-skills-line" delay={0.1}>
+          <span className="soft-skills-label">How I work</span>
+          <span className="soft-skills-text">{softSkills.join(" · ")}</span>
         </Reveal>
       </div>
     </section>

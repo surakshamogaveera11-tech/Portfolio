@@ -7,7 +7,7 @@ export default function CustomCursor() {
   const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
-    const finePointer = window.matchMedia?.("(pointer: fine)")?.matches;
+    const finePointer = window.matchMedia?.("(hover: hover) and (pointer: fine)")?.matches;
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
     if (!finePointer || reduced) return undefined;
 

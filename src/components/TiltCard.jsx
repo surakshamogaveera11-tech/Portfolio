@@ -12,7 +12,10 @@ export default function TiltCard({
   const [transform, setTransform] = useState("perspective(1000px) rotateX(0deg) rotateY(0deg)");
 
   const handleMove = (e) => {
-    if (window.matchMedia?.("(pointer: coarse)")?.matches) return;
+    const canTilt =
+      window.matchMedia?.("(hover: hover) and (pointer: fine)")?.matches &&
+      !window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    if (!canTilt) return;
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -36,7 +39,6 @@ export default function TiltCard({
       style={{
         transform,
         transition: "transform 0.25s ease, border-color 0.3s ease, box-shadow 0.3s ease",
-        transformStyle: "preserve-3d",
         ...style,
       }}
       {...rest}

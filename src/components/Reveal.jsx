@@ -1,25 +1,23 @@
-import { motion } from "framer-motion";
+import useInView from "../hooks/useInView";
 
 export default function Reveal({
   as: Tag = "div",
   className = "",
   delay = 0,
-  y = 26,
   children,
+  style,
   ...rest
 }) {
-  const MotionTag = motion[Tag] || motion.div;
+  const [ref, inView] = useInView(0.12);
 
   return (
-    <MotionTag
-      className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.14 }}
-      transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
+    <Tag
+      ref={ref}
+      className={`reveal ${inView ? "is-visible" : ""} ${className}`.trim()}
+      style={delay ? { transitionDelay: `${delay}s`, ...style } : style}
       {...rest}
     >
       {children}
-    </MotionTag>
+    </Tag>
   );
 }

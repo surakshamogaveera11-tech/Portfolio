@@ -13,6 +13,8 @@ export default function MagneticButton({
   const [offset, setOffset] = useState({ x: 0, y: 0 });
 
   const handleMove = (e) => {
+    const canHover = window.matchMedia?.("(hover: hover) and (pointer: fine)")?.matches;
+    if (!canHover) return;
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();

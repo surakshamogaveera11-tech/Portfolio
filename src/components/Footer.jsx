@@ -1,17 +1,23 @@
 import { profile } from "../data/portfolio";
-import SocialLinks from "./SocialLinks";
 
 export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="wrap footer-inner">
-        <div>
-          <strong className="grad">{profile.displayName}</strong> · {profile.title}
+        <span>
+          © {new Date().getFullYear()} {profile.name} · {profile.shortLocation}
+        </span>
+
+        <div className="footer-links">
+          <a href={profile.github} target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+            LinkedIn
+          </a>
+          <a href={`mailto:${profile.email}`}>Email</a>
+          <a href="#home">Top</a>
         </div>
-        <div>
-          © {new Date().getFullYear()} {profile.name}. Engineered with React, Three.js, GSAP &amp; Framer Motion.
-        </div>
-        <SocialLinks />
       </div>
     </footer>
   );

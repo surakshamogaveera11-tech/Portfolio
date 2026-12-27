@@ -1,68 +1,68 @@
-import { Eye } from "lucide-react";
-import { GithubIcon } from "./BrandIcons";
+import { ArrowUpRightIcon, GithubIcon } from "./BrandIcons";
 import ProjectPreview from "./ProjectPreview";
 import Reveal from "./Reveal";
-import TiltCard from "./TiltCard";
 
 export default function ProjectCard({
-  colors,
-  previewType,
-  subtitle,
+  index,
+  id,
   title,
+  year,
   summary,
-  points,
   tech,
   githubUrl,
-  demoLabel,
-  onInspect,
+  liveUrl,
+  screenshotHint,
 }) {
+  const isFlipped = index % 2 === 1;
+  const num = String(index + 1).padStart(2, "0");
+
   return (
-    <Reveal>
-      <TiltCard as="article" className="glass-card animated-border project-card" maxTilt={8}>
-        <div
-          className="project-stage"
-          style={{ "--c1": colors[0], "--c2": colors[1] }}
-        >
-          <ProjectPreview type={previewType} />
+    <Reveal
+      as="article"
+      className={`project-row ${isFlipped ? "is-flipped" : ""}`}
+      delay={index * 0.04}
+    >
+      <div className="project-media">
+        <ProjectPreview id={id} title={title} screenshotHint={screenshotHint} />
+      </div>
+
+      <div className="project-info">
+        <div className="project-meta-top">
+          <span className="project-num">{num}</span>
+          <span>{year}</span>
         </div>
 
-        <div className="project-body">
-          <div className="project-subtitle">{subtitle}</div>
-          <h3>{title}</h3>
-          <p className="project-summary">{summary}</p>
+        <h3 className="project-title">{title}</h3>
+        <p className="project-summary">{summary}</p>
+        <p className="project-tech">{tech.join(" · ")}</p>
 
-          <ul className="project-points">
-            {points.map((point) => (
-              <li key={point}>{point}</li>
-            ))}
-          </ul>
-
-          <div className="chips">
-            {tech.map((item) => (
-              <span key={item} className="skill-badge">
-                {item}
-              </span>
-            ))}
-          </div>
-
-          <div className="project-footer">
-            <button type="button" className="btn primary btn-sm" onClick={onInspect}>
-              <Eye size={15} />
-              <span>{demoLabel || "Preview"}</span>
-            </button>
-
+        <div className="project-links">
+          {liveUrl ? (
             <a
-              href={githubUrl}
+              href={liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn ghost btn-sm"
+              className="text-link accent"
             >
-              <GithubIcon size={15} />
-              <span>GitHub</span>
+              <span>Live site</span>
+              <ArrowUpRightIcon size={14} />
             </a>
-          </div>
+          ) : (
+            <span className="link-muted-note">Live link coming soon</span>
+          )}
+
+          <a
+            href={githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-link"
+          >
+            <GithubIcon size={14} />
+            <span>GitHub</span>
+            <ArrowUpRightIcon size={13} />
+          </a>
         </div>
-      </TiltCard>
+      </div>
     </Reveal>
   );
 }
