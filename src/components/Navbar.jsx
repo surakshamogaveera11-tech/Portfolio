@@ -1,10 +1,8 @@
 import { useEffect, useState } from "react";
 import { navLinks, profile } from "../data/portfolio";
 import {
+  ArrowUpRightIcon,
   CloseIcon,
-  GithubIcon,
-  LinkedinIcon,
-  MailIcon,
   MenuIcon,
   MoonIcon,
   SunIcon,
@@ -19,208 +17,134 @@ export default function Navbar({ active, theme, onToggleTheme }) {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    const handleKeyDown = (e) => {
+    const onKeyDown = (e) => {
       if (e.key === "Escape") setOpen(false);
     };
-    const handleResize = () => {
-      if (window.innerWidth > 960) setOpen(false);
+    const onResize = () => {
+      if (window.innerWidth > 900) setOpen(false);
     };
 
-    window.addEventListener("keydown", handleKeyDown);
-    window.addEventListener("resize", handleResize);
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("resize", onResize);
     return () => {
       document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
-      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("resize", onResize);
     };
   }, [open]);
 
-  const themeLabel = theme === "dark" ? "Light" : "Dark";
-
   return (
     <>
-      {/* Desktop Fixed Left Sidebar */}
-      <aside className="sidebar" aria-label="Sidebar navigation">
-        <div className="sidebar-top">
-          <a href="#home" className="sidebar-brand">
+      <header className="topbar">
+        <div className="container topbar-inner">
+          <a href="#home" className="brand-mark" onClick={() => setOpen(false)}>
             {profile.displayName}
-            <span className="sidebar-brand-dot">.</span>
+            <span>.</span>
           </a>
-          <p className="sidebar-role">{profile.role}</p>
-        </div>
 
-        <nav className="sidebar-nav" aria-label="Primary sections">
-          {navLinks.map((link) => {
-            const isActive = active === link.id;
-            return (
-              <a
-                key={link.id}
-                href={`#${link.id}`}
-                className={`sidebar-link ${isActive ? "is-active" : ""}`}
-                aria-current={isActive ? "location" : undefined}
-              >
-                <span className="sidebar-link-bar" aria-hidden="true" />
-                <span className="sidebar-link-num">{link.num}</span>
-                <span>{link.label}</span>
-              </a>
-            );
-          })}
-        </nav>
-
-        <div className="sidebar-bottom">
-          <button
-            type="button"
-            className="theme-toggle"
-            onClick={onToggleTheme}
-            aria-label={`Switch to ${themeLabel.toLowerCase()} theme`}
-          >
-            {theme === "dark" ? <SunIcon size={13} /> : <MoonIcon size={13} />}
-            <span>{themeLabel} mode</span>
-          </button>
-
-          <div className="sidebar-socials">
-            <a
-              href={profile.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="social-icon-link"
-              aria-label="GitHub"
-            >
-              <GithubIcon size={16} />
-            </a>
-            <a
-              href={profile.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="social-icon-link"
-              aria-label="LinkedIn"
-            >
-              <LinkedinIcon size={16} />
-            </a>
-            <a
-              href={`mailto:${profile.email}`}
-              className="social-icon-link"
-              aria-label="Email"
-            >
-              <MailIcon size={16} />
-            </a>
-          </div>
-
-          <span className="sidebar-loc">{profile.shortLocation}</span>
-        </div>
-      </aside>
-
-      {/* Mobile / Tablet Top Bar */}
-      <header className="mobile-topbar">
-        <a href="#home" className="sidebar-brand" style={{ fontSize: "1.25rem" }}>
-          {profile.displayName}
-          <span className="sidebar-brand-dot">.</span>
-        </a>
-
-        <div className="mobile-topbar-actions">
-          <button
-            type="button"
-            className="theme-toggle"
-            onClick={onToggleTheme}
-            aria-label={`Switch to ${themeLabel.toLowerCase()} theme`}
-          >
-            {theme === "dark" ? <SunIcon size={13} /> : <MoonIcon size={13} />}
-            <span>{themeLabel}</span>
-          </button>
-
-          <button
-            type="button"
-            className="icon-square-btn"
-            onClick={() => setOpen(true)}
-            aria-label="Open navigation menu"
-            aria-expanded={open}
-            aria-controls="slide-drawer"
-          >
-            <MenuIcon size={18} />
-          </button>
-        </div>
-      </header>
-
-      {/* Slide-in Drawer Backdrop */}
-      <div
-        className={`drawer-backdrop ${open ? "is-open" : ""}`}
-        onClick={() => setOpen(false)}
-        aria-hidden="true"
-      />
-
-      {/* Slide-in Mobile Drawer */}
-      <nav
-        id="slide-drawer"
-        className={`mobile-drawer ${open ? "is-open" : ""}`}
-        aria-label="Mobile navigation"
-        aria-hidden={!open}
-      >
-        <div>
-          <div className="drawer-header">
-            <span className="sidebar-brand" style={{ fontSize: "1.2rem" }}>
-              {profile.displayName}
-              <span className="sidebar-brand-dot">.</span>
-            </span>
-            <button
-              type="button"
-              className="icon-square-btn"
-              onClick={() => setOpen(false)}
-              aria-label="Close navigation menu"
-            >
-              <CloseIcon size={18} />
-            </button>
-          </div>
-
-          <div className="drawer-links">
+          <nav className="top-links" aria-label="Primary navigation">
             {navLinks.map((link) => (
               <a
                 key={link.id}
                 href={`#${link.id}`}
-                className={`drawer-link ${active === link.id ? "is-active" : ""}`}
-                onClick={() => setOpen(false)}
-                tabIndex={open ? 0 : -1}
+                className={`top-link ${active === link.id ? "is-active" : ""}`}
               >
-                <span>{link.num}</span>
-                <span>{link.label}</span>
+                {link.label}
               </a>
             ))}
+          </nav>
+
+          <div className="top-actions">
+            <button
+              type="button"
+              className="icon-pill"
+              onClick={onToggleTheme}
+              aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
+              title={theme === "light" ? "Dark mode" : "Light mode"}
+            >
+              {theme === "light" ? <MoonIcon size={16} /> : <SunIcon size={16} />}
+            </button>
+
+            <a href="#contact" className="btn-solid btn-compact top-hire-btn">
+              Hire me
+            </a>
+
+            <button
+              type="button"
+              className="icon-pill menu-toggle"
+              onClick={() => setOpen(true)}
+              aria-label="Open menu"
+              aria-expanded={open}
+              aria-controls="fullscreen-menu"
+            >
+              <MenuIcon size={18} />
+            </button>
           </div>
+        </div>
+      </header>
+
+      <div
+        id="fullscreen-menu"
+        className={`mobile-overlay ${open ? "is-open" : ""}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobile navigation menu"
+        aria-hidden={!open}
+      >
+        <div className="overlay-top">
+          <span className="brand-mark">
+            {profile.displayName}
+            <span>.</span>
+          </span>
+          <button
+            type="button"
+            className="icon-pill"
+            onClick={() => setOpen(false)}
+            aria-label="Close menu"
+            tabIndex={open ? 0 : -1}
+          >
+            <CloseIcon size={18} />
+          </button>
         </div>
 
-        <div className="drawer-footer">
-          <div className="sidebar-socials">
+        <nav className="overlay-nav" aria-label="Mobile sections">
+          {navLinks.map((link) => (
             <a
-              href={profile.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="social-icon-link"
-              aria-label="GitHub"
+              key={link.id}
+              href={`#${link.id}`}
+              className={active === link.id ? "is-active" : ""}
+              onClick={() => setOpen(false)}
               tabIndex={open ? 0 : -1}
             >
-              <GithubIcon size={16} />
+              <span>{link.label}</span>
+              <ArrowUpRightIcon size={24} />
             </a>
-            <a
-              href={profile.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="social-icon-link"
-              aria-label="LinkedIn"
-              tabIndex={open ? 0 : -1}
-            >
-              <LinkedinIcon size={16} />
+          ))}
+        </nav>
+
+        <div className="overlay-footer">
+          <a
+            href="#contact"
+            className="btn-solid"
+            onClick={() => setOpen(false)}
+            tabIndex={open ? 0 : -1}
+          >
+            Hire me
+          </a>
+
+          <div className="overlay-socials">
+            <a href={profile.github} target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1}>
+              GitHub
             </a>
-            <a
-              href={`mailto:${profile.email}`}
-              className="social-icon-link"
-              aria-label="Email"
-              tabIndex={open ? 0 : -1}
-            >
-              <MailIcon size={16} />
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" tabIndex={open ? 0 : -1}>
+              LinkedIn
+            </a>
+            <a href={`mailto:${profile.email}`} tabIndex={open ? 0 : -1}>
+              Email
             </a>
           </div>
-          <span className="sidebar-loc">{profile.shortLocation}</span>
         </div>
-      </nav>
+      </div>
     </>
   );
 }

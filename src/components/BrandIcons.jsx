@@ -36,7 +36,7 @@ export function LinkedinIcon({ size = 16 }) {
   );
 }
 
-export function MailIcon({ size = 16 }) {
+export function ArrowUpRightIcon({ size = 15 }) {
   return (
     <svg
       width={size}
@@ -44,26 +44,7 @@ export function MailIcon({ size = 16 }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <rect x="2" y="4" width="20" height="16" rx="2" />
-      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-    </svg>
-  );
-}
-
-export function ArrowUpRightIcon({ size = 14 }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
+      strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -82,7 +63,7 @@ export function ArrowUpIcon({ size = 16 }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.8"
+      strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -92,7 +73,7 @@ export function ArrowUpIcon({ size = 16 }) {
   );
 }
 
-export function SunIcon({ size = 14 }) {
+export function SunIcon({ size = 16 }) {
   return (
     <svg
       width={size}
@@ -111,7 +92,7 @@ export function SunIcon({ size = 14 }) {
   );
 }
 
-export function MoonIcon({ size = 14 }) {
+export function MoonIcon({ size = 16 }) {
   return (
     <svg
       width={size}
@@ -163,7 +144,7 @@ export function CloseIcon({ size = 18 }) {
   );
 }
 
-export function FrameIcon({ size = 22 }) {
+export function PlusIcon({ size = 16 }) {
   return (
     <svg
       width={size}
@@ -171,12 +152,66 @@ export function FrameIcon({ size = 22 }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.4"
+      strokeWidth="2"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <path d="M12 5v14M5 12h14" />
+    </svg>
+  );
+}
+
+export function MinusIcon({ size = 16 }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <path d="M5 12h14" />
+    </svg>
+  );
+}
+
+export function CodeBracketIcon({ size = 16 }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.1"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="m8 9-4 3 4 3" />
+      <path d="m16 9 4 3-4 3" />
+      <path d="m14 5-4 14" />
+    </svg>
+  );
+}
+
+export function FrameIcon({ size = 24 }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="3" y="4" width="18" height="16" rx="3" />
       <circle cx="9" cy="10" r="1.5" />
       <path d="m21 16-5-5-6 6-2-2-5 5" />
     </svg>

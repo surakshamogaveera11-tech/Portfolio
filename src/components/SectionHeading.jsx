@@ -1,11 +1,15 @@
 import Reveal from "./Reveal";
 
-export default function SectionHeading({ number, title, direction = "left" }) {
+export default function SectionHeading({ eyebrow, title, italic, aside }) {
   return (
-    <Reveal className="section-head" direction={direction}>
-      <span className="section-num">{number}.</span>
-      <h2>{title}</h2>
-      <span className="section-line" aria-hidden="true" />
+    <Reveal className="section-label-row">
+      <div>
+        {eyebrow && <span className="section-eyebrow">{eyebrow}</span>}
+        <h2 className="section-heading">
+          {title} {italic && <em>{italic}</em>}
+        </h2>
+      </div>
+      {aside && <p className="section-aside">{aside}</p>}
     </Reveal>
   );
 }

@@ -15,25 +15,19 @@ function findScreenshot(id) {
 }
 
 export default function ProjectPreview({ id, title, screenshotHint }) {
-  const imageSrc = findScreenshot(id);
+  const src = findScreenshot(id);
 
-  if (imageSrc) {
-    return (
-      <div className="project-frame">
-        <img src={imageSrc} alt={`Screenshot of ${title}`} loading="lazy" />
-      </div>
-    );
+  if (src) {
+    return <img src={src} alt={`Screenshot of ${title}`} loading="lazy" />;
   }
 
   return (
-    <div className="project-frame">
-      <div className="project-placeholder" aria-label={`Screenshot placeholder for ${title}`}>
-        <FrameIcon size={24} />
-        <span className="project-placeholder-name">{title}</span>
-        <span className="project-placeholder-hint">
-          {screenshotHint || `src/assets/projects/${id}.png`}
-        </span>
-      </div>
+    <div className="project-placeholder" aria-label={`Screenshot placeholder for ${title}`}>
+      <FrameIcon size={24} />
+      <span className="project-placeholder-title">{title}</span>
+      <span className="project-placeholder-path">
+        Drop screenshot at {screenshotHint || `src/assets/projects/${id}.png`}
+      </span>
     </div>
   );
 }

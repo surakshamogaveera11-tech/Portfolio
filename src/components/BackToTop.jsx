@@ -8,12 +8,12 @@ export default function BackToTop({ show }) {
   return (
     <button
       type="button"
-      className={`back-to-top ${show ? "is-shown" : ""}`}
+      className={`back-top-btn ${show ? "is-visible" : ""}`}
       onClick={scrollTop}
       aria-label="Back to top"
       tabIndex={show ? 0 : -1}
     >
-      <ArrowUpIcon size={16} />
+      <ArrowUpIcon size={17} />
     </button>
   );
 }

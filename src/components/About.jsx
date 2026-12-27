@@ -1,42 +1,44 @@
-import { aboutParagraphs, aboutStats, profile } from "../data/portfolio";
+import { aboutStats, profile } from "../data/portfolio";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 
 export default function About() {
   return (
-    <section id="about">
-      <div className="inner">
-        <SectionHeading number="01" title="About" direction="left" />
+    <section id="about" className="ed-section">
+      <div className="container">
+        <SectionHeading
+          eyebrow="About"
+          title="Student by day,"
+          italic="builder by habit."
+        />
 
-        <div className="about-bento">
-          <Reveal className="bento-bio" direction="left">
-            <div className="bento-bio-text">
-              {aboutParagraphs.map((text) => (
-                <p key={text}>{text}</p>
-              ))}
-            </div>
+        <div className="about-split">
+          <Reveal className="about-copy">
+            <p>
+              I&apos;m a BCA student at{" "}
+              <span className="highlight-mark">IMJ Institution, Moodlkatte</span>{" "}
+              under Mangalore University, based in Hemmadi near Udupi, Karnataka.
+            </p>
+            <p>
+              Most of my learning happens by building practical web projects — from teaming up with classmates on the Navonmesh 2K26 college fest website to writing a simple attendance calculator in JavaScript.
+            </p>
+            <p>
+              I care about clear structure, readable code, and pages that work comfortably on both laptops and phones. I speak Kannada and English fluently and enjoy working with supportive teams.
+            </p>
 
-            <div className="bento-meta-row">
-              <span>
-                <strong>From:</strong> {profile.shortLocation}
-              </span>
-              <span>
-                <strong>Languages:</strong> {profile.languages}
-              </span>
-              <span>
-                <strong>College:</strong> IMJ, Moodlkatte
-              </span>
+            <div className="about-tags">
+              <span className="about-tag">{profile.shortLocation}</span>
+              <span className="about-tag">{profile.languages}</span>
+              <span className="about-tag">Full-Stack Focus</span>
             </div>
           </Reveal>
 
-          <Reveal className="bento-stats" direction="right" delay={0.08}>
+          <Reveal className="stats-ledger" delay={0.08}>
             {aboutStats.map((stat) => (
-              <div key={stat.label} className="stat-tile">
-                <span className="stat-num">{stat.value}</span>
-                <div>
-                  <span className="stat-title">{stat.label}</span>
-                  <div className="stat-sub">{stat.note}</div>
-                </div>
+              <div className="stats-cell" key={stat.label}>
+                <span className="stats-big">{stat.value}</span>
+                <span className="stats-name">{stat.label}</span>
+                <span className="stats-detail">{stat.detail}</span>
               </div>
             ))}
           </Reveal>

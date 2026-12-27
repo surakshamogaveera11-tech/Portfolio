@@ -4,30 +4,29 @@ import SectionHeading from "./SectionHeading";
 
 export default function Education() {
   return (
-    <section id="education">
-      <div className="inner">
-        <SectionHeading number="05" title="Education" direction="left" />
+    <section id="education" className="ed-section">
+      <div className="container">
+        <SectionHeading eyebrow="Education" title="Academic" italic="path." />
 
-        <Reveal className="edu-table" direction="left">
-          <div className="edu-table-head" aria-hidden="true">
-            <span>Period</span>
-            <span>Qualification &amp; Institution</span>
-            <span style={{ textAlign: "right" }}>Result</span>
-          </div>
+        <div className="edu-blocks">
+          {education.map((item, idx) => (
+            <Reveal className="edu-block" key={item.degree} delay={idx * 0.05}>
+              <div>
+                <span className="edu-big-number">{item.big}</span>
+                <span className="edu-big-label">{item.bigLabel}</span>
+              </div>
 
-          {education.map((item) => (
-            <div key={item.degree} className="edu-table-row">
-              <div className="edu-col-period">{item.period}</div>
-              <div className="edu-col-main">
+              <div className="edu-details">
                 <h3>{item.degree}</h3>
                 <p>
                   {item.institution} · {item.board}
                 </p>
               </div>
-              <div className="edu-col-score">{item.score}</div>
-            </div>
+
+              <span className="edu-period-pill">{item.period}</span>
+            </Reveal>
           ))}
-        </Reveal>
+        </div>
       </div>
     </section>
   );
