@@ -1,9 +1,9 @@
 export const profile = {
   name: "Suraksha",
   displayName: "Suraksha",
-  role: "BCA student & aspiring full-stack developer",
+  role: "BCA Student & Aspiring Full-Stack Developer",
   intro:
-    "I'm a BCA student from Udupi, Karnataka. I build web pages and small apps with React, JavaScript, Python, and MySQL — including the Navonmesh 2K26 website for my college fest.",
+    "I'm a BCA student from Udupi building clean, practical web apps with React, JavaScript, Python, and MySQL — including the Navonmesh 2K26 college event website.",
   availability: "Open to internships & junior developer roles",
   email: "surakshamogaveera11@gmail.com",
   github: "https://github.com/surakshamogaveera11-tech",
@@ -19,88 +19,52 @@ export const profile = {
 };
 
 export const navLinks = [
-  { id: "about", label: "About" },
-  { id: "projects", label: "Projects" },
-  { id: "skills", label: "Skills" },
-  { id: "education", label: "Education" },
-  { id: "training", label: "Training" },
-  { id: "contact", label: "Contact" },
+  { id: "about", num: "01", label: "About" },
+  { id: "skills", num: "02", label: "Skills" },
+  { id: "training", num: "03", label: "Training" },
+  { id: "projects", num: "04", label: "Projects" },
+  { id: "education", num: "05", label: "Education" },
+  { id: "contact", num: "06", label: "Contact" },
 ];
 
 export const aboutParagraphs = [
-  "I'm currently pursuing my Bachelor of Computer Applications (BCA) at IMJ Institution of Science and Commerce, Moodlkatte, under Mangalore University. Most of my coursework and free time go into web development, programming fundamentals, and databases.",
-  "I like building things that solve small, everyday problems — like an attendance calculator for checking exam eligibility, or working with a student team to ship the Navonmesh 2K26 college event website using React and GitHub.",
-  "I'm from Hemmadi in Kundapura Taluk, Udupi District. I speak Kannada and English, and I'm looking for an internship or entry-level full-stack role where I can keep learning from real projects and teammates.",
+  "I'm currently pursuing my Bachelor of Computer Applications (BCA) at IMJ Institution of Science and Commerce, Moodlkatte, affiliated with Mangalore University.",
+  "Most of my time goes into learning how web applications fit together — building responsive pages with React.js, writing interactive logic in JavaScript, and working with Python, Java, and MySQL.",
+  "I enjoy working on real, useful builds like our student-team website for Navonmesh 2K26 and a simple attendance eligibility calculator for students.",
 ];
 
-export const aboutFacts = [
-  { value: "8.61", label: "BCA CGPA", note: "Mangalore University · Present" },
-  { value: "87.17%", label: "PUC", note: "Govt PU College, Kundapura" },
-  { value: "90.06%", label: "SSLC", note: "KSEEB · Govt High School, Haklady" },
-  { value: "8", label: "Courses & Training", note: "Full stack, React, Azure & AI" },
-];
-
-export const projects = [
-  {
-    id: "navonmesh",
-    title: "Navonmesh 2K26 – College Event Website",
-    year: "College Project",
-    summary:
-      "Built with a student team for our college fest — reusable React components for event listings, schedules, and navigation.",
-    tech: ["React.js", "HTML", "CSS", "JavaScript"],
-    githubUrl: "https://github.com/surakshamogaveera11-tech",
-    liveUrl: "", // Paste your live deployed URL here when ready
-    screenshotHint: "src/assets/projects/navonmesh.png",
-  },
-  {
-    id: "attendance",
-    title: "Attendance Calculator",
-    year: "Personal Project",
-    summary:
-      "A simple browser tool that calculates attendance percentage from classes attended vs. total and shows whether you meet the 75% exam requirement.",
-    tech: ["HTML", "CSS", "JavaScript"],
-    githubUrl: "https://github.com/surakshamogaveera11-tech",
-    liveUrl: "", // Paste your live deployed URL here when ready
-    screenshotHint: "src/assets/projects/attendance.png",
-  },
-  {
-    id: "hotd",
-    title: "House of the Dragon Webpage",
-    year: "Layout Practice",
-    summary:
-      "A multi-section fan page with season overviews and episode cards, built to practice Flexbox layouts, hierarchy, and CSS hover states.",
-    tech: ["HTML", "CSS", "Flexbox"],
-    githubUrl: "https://github.com/surakshamogaveera11-tech",
-    liveUrl: "", // Paste your live deployed URL here when ready
-    screenshotHint: "src/assets/projects/hotd.png",
-  },
+export const aboutStats = [
+  { value: "8.61", label: "BCA CGPA", note: "Mangalore Univ." },
+  { value: "3", label: "Projects Built", note: "React, JS & CSS" },
+  { value: "8", label: "Certifications", note: "Web, Cloud & AI" },
+  { value: "90.06%", label: "SSLC Score", note: "KSEEB Board" },
 ];
 
 export const skillGroups = [
   {
     title: "Frontend",
     items: [
-      { name: "HTML", note: "Semantic markup and accessible page structure" },
-      { name: "CSS", note: "Flexbox, Grid, variables, and responsive layouts" },
-      { name: "JavaScript", note: "ES6 basics, DOM updates, and form logic" },
-      { name: "React.js", note: "Components, props, hooks, and single-page apps" },
+      { name: "HTML", note: "Semantic markup and accessibility" },
+      { name: "CSS", note: "Flexbox, Grid, variables & responsive UI" },
+      { name: "JavaScript", note: "ES6+ basics, DOM & interactive state" },
+      { name: "React.js", note: "Components, props, hooks & SPAs" },
     ],
   },
   {
-    title: "Backend and Data",
+    title: "Backend & Data",
     items: [
-      { name: "Python", note: "Scripting, problem solving, and AI basics" },
-      { name: "Java", note: "Object-oriented programming fundamentals" },
-      { name: "MySQL", note: "Tables, joins, and relational queries" },
-      { name: "C", note: "Procedural logic and memory basics from coursework" },
+      { name: "Python", note: "Scripting and problem solving" },
+      { name: "Java", note: "Object-oriented programming core" },
+      { name: "MySQL", note: "Tables, joins & relational queries" },
+      { name: "C", note: "Procedural logic & fundamentals" },
     ],
   },
   {
     title: "Tools",
     items: [
-      { name: "GitHub", note: "Repositories, commits, branches, and team work" },
-      { name: "Excel", note: "Spreadsheets, formulas, and basic reporting" },
-      { name: "Canva", note: "Simple graphics, slides, and layout drafts" },
+      { name: "GitHub", note: "Version control & team collaboration" },
+      { name: "Excel", note: "Spreadsheets & structured data" },
+      { name: "Canva", note: "Graphics & quick layout drafts" },
     ],
   },
 ];
@@ -110,30 +74,6 @@ export const softSkills = [
   "Time management",
   "Patience",
   "Problem solving",
-];
-
-export const education = [
-  {
-    period: "Present",
-    degree: "Bachelor of Computer Applications (BCA)",
-    score: "8.61 CGPA",
-    institution: "IMJ Institution of Science and Commerce, Moodlkatte",
-    board: "Mangalore University",
-  },
-  {
-    period: "2022 – 2024",
-    degree: "Pre-University Course (PUC)",
-    score: "87.17%",
-    institution: "Govt PU College, Kundapura",
-    board: "Dept. of Pre-University Education Board",
-  },
-  {
-    period: "2019 – 2022",
-    degree: "Secondary School Leaving Certificate (SSLC)",
-    score: "90.06%",
-    institution: "Govt High School, Haklady",
-    board: "Karnataka Secondary Education Examination Board",
-  },
 ];
 
 export const certifications = [
@@ -195,6 +135,65 @@ export const certifications = [
   },
 ];
 
-// Kept for backward compatibility if anything imports these names
+export const projects = [
+  {
+    id: "navonmesh",
+    category: "College Project",
+    title: "Navonmesh 2K26 – College Event Website",
+    summary:
+      "Collaborated with a student team to build the official college fest website using modular React components for event discovery, schedules, and navigation.",
+    tech: ["React.js", "HTML", "CSS", "JavaScript"],
+    githubUrl: "https://github.com/surakshamogaveera11-tech",
+    liveUrl: "", // Add live URL here when deployed
+    screenshotHint: "src/assets/projects/navonmesh.png",
+  },
+  {
+    id: "attendance",
+    category: "Personal Project",
+    title: "Attendance Calculator",
+    summary:
+      "A responsive browser utility that calculates live attendance percentage from classes attended vs. total and immediately shows exam eligibility against the 75% threshold.",
+    tech: ["HTML", "CSS", "JavaScript"],
+    githubUrl: "https://github.com/surakshamogaveera11-tech",
+    liveUrl: "", // Add live URL here when deployed
+    screenshotHint: "src/assets/projects/attendance.png",
+  },
+  {
+    id: "hotd",
+    category: "Layout Study",
+    title: "House of the Dragon Webpage",
+    summary:
+      "A multi-section showcase page featuring season summaries and episode cards, built to practice Flexbox grids, visual hierarchy, and hover transitions.",
+    tech: ["HTML", "CSS", "Flexbox"],
+    githubUrl: "https://github.com/surakshamogaveera11-tech",
+    liveUrl: "", // Add live URL here when deployed
+    screenshotHint: "src/assets/projects/hotd.png",
+  },
+];
+
+export const education = [
+  {
+    period: "Present",
+    degree: "Bachelor of Computer Applications (BCA)",
+    score: "8.61 CGPA",
+    institution: "IMJ Institution of Science and Commerce, Moodlkatte",
+    board: "Mangalore University",
+  },
+  {
+    period: "2022 – 2024",
+    degree: "Pre-University Course (PUC)",
+    score: "87.17%",
+    institution: "Govt PU College, Kundapura",
+    board: "Dept. of Pre-University Education Board",
+  },
+  {
+    period: "2019 – 2022",
+    degree: "Secondary School Leaving Certificate (SSLC)",
+    score: "90.06%",
+    institution: "Govt High School, Haklady",
+    board: "Karnataka Secondary Education Examination Board",
+  },
+];
+
 export const training = certifications.map(({ tag, title, desc }) => ({ tag, title, desc }));
 export const technicalSkills = skillGroups.flatMap((g) => g.items);

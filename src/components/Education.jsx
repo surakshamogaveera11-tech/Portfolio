@@ -5,23 +5,29 @@ import SectionHeading from "./SectionHeading";
 export default function Education() {
   return (
     <section id="education">
-      <div className="wrap">
-        <SectionHeading number="04" title="Education" />
+      <div className="inner">
+        <SectionHeading number="05" title="Education" direction="left" />
 
-        <div className="edu-ledger">
-          {education.map((item, idx) => (
-            <Reveal key={item.degree} className="edu-row" delay={idx * 0.04}>
-              <div className="edu-period">{item.period}</div>
-              <div className="edu-main">
+        <Reveal className="edu-table" direction="left">
+          <div className="edu-table-head" aria-hidden="true">
+            <span>Period</span>
+            <span>Qualification &amp; Institution</span>
+            <span style={{ textAlign: "right" }}>Result</span>
+          </div>
+
+          {education.map((item) => (
+            <div key={item.degree} className="edu-table-row">
+              <div className="edu-col-period">{item.period}</div>
+              <div className="edu-col-main">
                 <h3>{item.degree}</h3>
-                <p className="edu-school">
+                <p>
                   {item.institution} · {item.board}
                 </p>
               </div>
-              <div className="edu-score">{item.score}</div>
-            </Reveal>
+              <div className="edu-col-score">{item.score}</div>
+            </div>
           ))}
-        </div>
+        </Reveal>
       </div>
     </section>
   );

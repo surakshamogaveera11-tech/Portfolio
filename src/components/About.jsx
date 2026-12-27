@@ -1,51 +1,44 @@
-import { aboutFacts, aboutParagraphs, profile } from "../data/portfolio";
+import { aboutParagraphs, aboutStats, profile } from "../data/portfolio";
 import Reveal from "./Reveal";
+import SectionHeading from "./SectionHeading";
 
 export default function About() {
   return (
     <section id="about">
-      <div className="wrap">
-        <Reveal className="section-index-row">
-          <div className="section-number" aria-hidden="true">
-            01
-          </div>
-          <div className="section-heading-text">
-            <h2 className="section-title">A bit about me</h2>
-          </div>
-        </Reveal>
+      <div className="inner">
+        <SectionHeading number="01" title="About" direction="left" />
 
-        <div className="about-grid">
-          <Reveal className="about-aside" delay={0.05}>
-            <div className="about-aside-item">
-              <strong>Location</strong>
-              <span>{profile.shortLocation}</span>
+        <div className="about-bento">
+          <Reveal className="bento-bio" direction="left">
+            <div className="bento-bio-text">
+              {aboutParagraphs.map((text) => (
+                <p key={text}>{text}</p>
+              ))}
             </div>
-            <div className="about-aside-item">
-              <strong>Degree</strong>
-              <span>BCA · {profile.university}</span>
-            </div>
-            <div className="about-aside-item">
-              <strong>Languages</strong>
-              <span>{profile.languages}</span>
+
+            <div className="bento-meta-row">
+              <span>
+                <strong>From:</strong> {profile.shortLocation}
+              </span>
+              <span>
+                <strong>Languages:</strong> {profile.languages}
+              </span>
+              <span>
+                <strong>College:</strong> IMJ, Moodlkatte
+              </span>
             </div>
           </Reveal>
 
-          <Reveal className="about-body" delay={0.08}>
-            <div className="about-paragraphs">
-              {aboutParagraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-
-            <div className="about-facts">
-              {aboutFacts.map((fact) => (
-                <div key={fact.label}>
-                  <span className="fact-value">{fact.value}</span>
-                  <span className="fact-label">{fact.label}</span>
-                  <span className="fact-note">{fact.note}</span>
+          <Reveal className="bento-stats" direction="right" delay={0.08}>
+            {aboutStats.map((stat) => (
+              <div key={stat.label} className="stat-tile">
+                <span className="stat-num">{stat.value}</span>
+                <div>
+                  <span className="stat-title">{stat.label}</span>
+                  <div className="stat-sub">{stat.note}</div>
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </Reveal>
         </div>
       </div>

@@ -7,27 +7,23 @@ import SectionHeading from "./SectionHeading";
 export default function Projects() {
   return (
     <section id="projects">
-      <div className="wrap">
-        <SectionHeading
-          number="02"
-          title="Selected projects"
-          lead="A few projects from college and personal practice. Real screenshots can be dropped into src/assets/projects/ anytime."
-        />
+      <div className="inner">
+        <SectionHeading number="04" title="Projects" direction="right" />
 
-        <div className="project-list">
+        <div className="projects-stack">
           {projects.map((project, index) => (
             <ProjectCard key={project.id} index={index} {...project} />
           ))}
         </div>
 
-        <Reveal className="projects-footer-link">
+        <Reveal className="projects-more" direction="left">
           <a
             href={profile.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-link"
+            className="btn-ghost"
           >
-            <span>More code on GitHub</span>
+            <span>More on GitHub</span>
             <ArrowUpRightIcon size={14} />
           </a>
         </Reveal>

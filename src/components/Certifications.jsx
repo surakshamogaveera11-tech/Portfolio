@@ -5,21 +5,27 @@ import SectionHeading from "./SectionHeading";
 export default function Certifications() {
   return (
     <section id="training">
-      <div className="wrap">
-        <SectionHeading
-          number="05"
-          title="Training and certificates"
-          lead="Short workshops, virtual programs, and webinars I have completed outside regular lectures."
-        />
+      <div className="inner">
+        <SectionHeading number="03" title="Training" direction="left" />
 
-        <div className="cert-list">
-          {certifications.map((cert, idx) => (
-            <Reveal key={cert.id} className="cert-item" delay={(idx % 2) * 0.04}>
-              <div className="cert-meta">
-                {cert.tag} · {cert.issuer}
+        <div className="training-timeline">
+          {certifications.map((item, idx) => (
+            <Reveal
+              key={item.id}
+              className="timeline-row"
+              direction="left"
+              delay={Math.min(idx * 0.04, 0.24)}
+            >
+              <div className="timeline-left">
+                <span>{item.tag}</span>
+                <span className="timeline-left-sub">{item.issuer}</span>
               </div>
-              <h3>{cert.title}</h3>
-              <p className="cert-desc">{cert.desc}</p>
+
+              <div className="timeline-right">
+                <span className="timeline-dot" aria-hidden="true" />
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+              </div>
             </Reveal>
           ))}
         </div>

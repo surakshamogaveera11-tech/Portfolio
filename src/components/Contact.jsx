@@ -1,13 +1,11 @@
 import { useState } from "react";
 import { profile } from "../data/portfolio";
-import { ArrowUpRightIcon } from "./BrandIcons";
+import { ArrowUpRightIcon, GithubIcon, LinkedinIcon } from "./BrandIcons";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 
 export default function Contact() {
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [copied, setCopied] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
 
   const handleCopy = () => {
     navigator.clipboard?.writeText(profile.email).catch(() => {});
@@ -15,113 +13,44 @@ export default function Contact() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setSubmitted(true);
-    const subject = encodeURIComponent(`Message from ${form.name || "Portfolio visitor"}`);
-    const body = encodeURIComponent(
-      `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`
-    );
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
-  };
-
   return (
     <section id="contact">
-      <div className="wrap">
-        <SectionHeading
-          number="06"
-          title="Say hello"
-          lead="Available for internships, entry-level full-stack roles, or a chat about a web project."
-        />
+      <div className="inner">
+        <SectionHeading number="06" title="Contact" direction="right" />
 
-        <div className="contact-layout">
-          <Reveal className="contact-left">
-            <p className="contact-note">
-              Email is the quickest way to reach me. You can also find my code on GitHub or message me on LinkedIn.
-            </p>
+        <Reveal className="contact-block" direction="right">
+          <h3 className="contact-headline">Get in touch.</h3>
+          <p className="contact-copy">
+            I&apos;m currently open to internships and entry-level full-stack developer roles. Whether you have an opportunity or just want to connect, feel free to send an email.
+          </p>
 
-            <div className="contact-list">
-              <div className="contact-item">
-                <span className="contact-item-label">Email</span>
-                <a href={`mailto:${profile.email}`}>{profile.email}</a>
-              </div>
-              <div className="contact-item">
-                <span className="contact-item-label">GitHub</span>
-                <a href={profile.github} target="_blank" rel="noopener noreferrer">
-                  {profile.githubLabel} <ArrowUpRightIcon size={12} />
-                </a>
-              </div>
-              <div className="contact-item">
-                <span className="contact-item-label">LinkedIn</span>
-                <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
-                  {profile.linkedinLabel} <ArrowUpRightIcon size={12} />
-                </a>
-              </div>
-              <div className="contact-item">
-                <span className="contact-item-label">Location</span>
-                <a href={profile.mapUrl} target="_blank" rel="noopener noreferrer">
-                  {profile.location}
-                </a>
-              </div>
-            </div>
+          <a href={`mailto:${profile.email}`} className="contact-email-large">
+            {profile.email}
+          </a>
 
-            <button type="button" className="btn-outline" onClick={handleCopy}>
-              {copied ? "Email copied" : "Copy email address"}
+          <div className="contact-utility-row">
+            <button type="button" className="btn-ghost" onClick={handleCopy}>
+              {copied ? "Email copied" : "Copy email"}
             </button>
-          </Reveal>
 
-          <Reveal delay={0.06}>
-            <form className="contact-form" onSubmit={handleSubmit}>
-              <div className="field">
-                <label htmlFor="contact-name">Name</label>
-                <input
-                  id="contact-name"
-                  type="text"
-                  required
-                  placeholder="Your name"
-                  value={form.name}
-                  onChange={(e) => setForm((prev) => ({ ...prev, name: e.target.value }))}
-                />
-              </div>
+            <div className="contact-small-socials">
+              <a href={profile.github} target="_blank" rel="noopener noreferrer">
+                <GithubIcon size={15} />
+                <span>GitHub</span>
+                <ArrowUpRightIcon size={12} />
+              </a>
+              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+                <LinkedinIcon size={15} />
+                <span>LinkedIn</span>
+                <ArrowUpRightIcon size={12} />
+              </a>
+            </div>
+          </div>
 
-              <div className="field">
-                <label htmlFor="contact-email">Email</label>
-                <input
-                  id="contact-email"
-                  type="email"
-                  required
-                  placeholder="you@example.com"
-                  value={form.email}
-                  onChange={(e) => setForm((prev) => ({ ...prev, email: e.target.value }))}
-                />
-              </div>
-
-              <div className="field">
-                <label htmlFor="contact-message">Message</label>
-                <textarea
-                  id="contact-message"
-                  rows="5"
-                  required
-                  placeholder="Write a short note..."
-                  value={form.message}
-                  onChange={(e) => setForm((prev) => ({ ...prev, message: e.target.value }))}
-                />
-              </div>
-
-              {submitted && (
-                <p className="form-status" role="status">
-                  Opening your email app with a draft to {profile.email}.
-                </p>
-              )}
-
-              <div>
-                <button type="submit" className="btn-primary">
-                  Open email draft
-                </button>
-              </div>
-            </form>
-          </Reveal>
-        </div>
+          <p className="contact-location">
+            {profile.location}
+          </p>
+        </Reveal>
       </div>
     </section>
   );

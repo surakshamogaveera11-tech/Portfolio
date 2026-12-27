@@ -5,57 +5,60 @@ import Reveal from "./Reveal";
 export default function ProjectCard({
   index,
   id,
+  category,
   title,
-  year,
   summary,
   tech,
   githubUrl,
   liveUrl,
   screenshotHint,
 }) {
-  const isFlipped = index % 2 === 1;
+  const isReversed = index % 2 === 1;
   const num = String(index + 1).padStart(2, "0");
 
   return (
     <Reveal
       as="article"
-      className={`project-row ${isFlipped ? "is-flipped" : ""}`}
-      delay={index * 0.04}
+      direction={isReversed ? "right" : "left"}
+      className={`project-feature-row ${isReversed ? "is-reversed" : ""}`}
     >
-      <div className="project-media">
+      <div className="project-media-col">
         <ProjectPreview id={id} title={title} screenshotHint={screenshotHint} />
       </div>
 
-      <div className="project-info">
-        <div className="project-meta-top">
-          <span className="project-num">{num}</span>
-          <span>{year}</span>
+      <div className="project-text-col">
+        <span className="project-kicker">
+          {num} · {category}
+        </span>
+        <h3>{title}</h3>
+        <div className="project-desc-card">{summary}</div>
+
+        <div className="project-tech-list">
+          {tech.map((item) => (
+            <span key={item}>{item}</span>
+          ))}
         </div>
 
-        <h3 className="project-title">{title}</h3>
-        <p className="project-summary">{summary}</p>
-        <p className="project-tech">{tech.join(" · ")}</p>
-
-        <div className="project-links">
+        <div className="project-actions">
           {liveUrl ? (
             <a
               href={liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-link accent"
+              className="proj-link is-accent"
             >
-              <span>Live site</span>
-              <ArrowUpRightIcon size={14} />
+              <span>Live demo</span>
+              <ArrowUpRightIcon size={13} />
             </a>
           ) : (
-            <span className="link-muted-note">Live link coming soon</span>
+            <span className="proj-link-soon">Live link coming soon</span>
           )}
 
           <a
             href={githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-link"
+            className="proj-link"
           >
             <GithubIcon size={14} />
             <span>GitHub</span>

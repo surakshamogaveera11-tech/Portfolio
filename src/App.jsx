@@ -7,6 +7,7 @@ import Footer from "./components/Footer";
 import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
 import Projects from "./components/Projects";
+import ScrollProgress from "./components/ScrollProgress";
 import Skills from "./components/Skills";
 import { navLinks } from "./data/portfolio";
 import useActiveSection from "./hooks/useActiveSection";
@@ -16,28 +17,31 @@ const sectionIds = navLinks.map((link) => link.id);
 
 export default function App() {
   const { theme, toggle: toggleTheme } = useTheme("dark");
-  const { active, scrolled } = useActiveSection(sectionIds, 420);
+  const { active, scrolled } = useActiveSection(sectionIds, 380);
 
   return (
-    <>
+    <div className="app-shell">
       <a href="#main" className="skip-link">
         Skip to main content
       </a>
 
+      <ScrollProgress />
       <Navbar active={active} theme={theme} onToggleTheme={toggleTheme} />
 
-      <main id="main">
-        <Hero />
-        <About />
-        <Projects />
-        <Skills />
-        <Education />
-        <Certifications />
-        <Contact />
-      </main>
+      <div className="content-pane">
+        <main id="main">
+          <Hero />
+          <About />
+          <Skills />
+          <Certifications />
+          <Projects />
+          <Education />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
 
-      <Footer />
       <BackToTop show={scrolled} />
-    </>
+    </div>
   );
 }
